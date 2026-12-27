@@ -1,5 +1,6 @@
-I am learning Git and GitHub.
+I am learning Git conflict resolution on master.
 Created by: siliverisoumya
 Learning how to modify files using Git.
 This is my second Git practical.
 Learning Git restore and staging.
+
