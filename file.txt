@@ -1,1 +1,1 @@
-I am learning Git collaboration
+User 2 changes the file.
