@@ -1,47 +1,53 @@
-<<<<<<< HEAD
 tasks = [
     {"name": "Study Python", "completed": False},
     {"name": "Complete Git practical", "completed": False}
 ]
 
-def complete_task():
+def view_tasks():
     for i, task in enumerate(tasks, 1):
-        print(i, task["name"], "-", "Completed" if task["completed"] else "Pending")
+        status = "Completed" if task["completed"] else "Pending"
+        print(i, task["name"], "-", status)
 
-    number = int(input("Enter task number to complete: "))
-
-    if 1 <= number <= len(tasks):
-        tasks[number - 1]["completed"] = True
-        print("Task completed successfully!")
-    else:
-        print("Invalid task number.")
-
-def main():
-    print("===== TO-DO LIST MANAGER =====")
-    complete_task()
-=======
-tasks = ["Study Python", "Complete Git practical"]
+def complete_task():
+    view_tasks()
+    try:
+        number = int(input("Enter task number to complete: "))
+        if 1 <= number <= len(tasks):
+            tasks[number - 1]["completed"] = True
+            print("Task completed successfully!")
+        else:
+            print("Invalid task number.")
+    except ValueError:
+        print("Enter a valid number.")
 
 def delete_task():
     view_tasks()
     try:
         number = int(input("Enter task number to delete: "))
         if 1 <= number <= len(tasks):
-            tasks.pop(number - 1)
-            print("Task deleted successfully!")
+            removed = tasks.pop(number - 1)
+            print("Deleted:", removed["name"])
         else:
             print("Invalid task number.")
     except ValueError:
-        print("Please enter a valid number.")
-
-def view_tasks():
-    for i, task in enumerate(tasks, 1):
-        print(i, task)
+        print("Enter a valid number.")
 
 def main():
     print("===== TO-DO LIST MANAGER =====")
-    delete_task()
->>>>>>> c6af4c4860929011fb202d374ebc9e5df24cf23e
+    print("1. View tasks")
+    print("2. Complete task")
+    print("3. Delete task")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        view_tasks()
+    elif choice == "2":
+        complete_task()
+    elif choice == "3":
+        delete_task()
+    else:
+        print("Invalid choice.")
 
 if __name__ == "__main__":
     main()
